@@ -833,23 +833,29 @@ html[lang="zh-CN"] .hero-email::before {
   }
 }
 
-/* Keep panels readable until they enter the viewport. Using the individual
-   translate property lets the existing hover transforms work during entry. */
+/* Stage offscreen panels at their first frame to avoid a full-opacity flash. */
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     --enter-x: 0px;
     --enter-y: 20px;
-    --enter-delay: 0ms;
+    --enter-delay: 60ms;
     --enter-distance: clamp(20px, calc((100vw - 1080px) / 2), 56px);
-    animation: scroll-arrive 850ms cubic-bezier(.2, .7, .2, 1) var(--enter-delay) backwards;
+    --enter-duration: 1550ms;
+    --enter-opacity: .18;
   }
 
   [data-reveal="left"] { --enter-x: calc(-1 * var(--enter-distance)); }
-  [data-reveal="right"] { --enter-x: var(--enter-distance); --enter-delay: 65ms; }
-  [data-reveal]:focus-within { animation: none; }
+  [data-reveal="right"] { --enter-x: var(--enter-distance); --enter-delay: 160ms; }
+  [data-reveal-pending]:not(:focus-within) {
+    opacity: var(--enter-opacity);
+    translate: var(--enter-x) var(--enter-y);
+  }
+  [data-reveal]:not([data-reveal-pending]):not(:focus-within) {
+    animation: scroll-arrive var(--enter-duration) cubic-bezier(.42, 0, .26, 1) var(--enter-delay) backwards;
+  }
 
   @keyframes scroll-arrive {
-    from { opacity: .15; translate: var(--enter-x) var(--enter-y); }
+    from { opacity: var(--enter-opacity); translate: var(--enter-x) var(--enter-y); }
     to   { opacity: 1;   translate: 0 0; }
   }
 }
@@ -859,7 +865,7 @@ html[lang="zh-CN"] .hero-email::before {
     --enter-distance: 0px;
     --enter-y: 12px;
     --enter-delay: 0ms;
-    animation-duration: 520ms;
+    --enter-duration: 1150ms;
   }
 }
 

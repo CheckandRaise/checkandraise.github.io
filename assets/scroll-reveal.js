@@ -13,19 +13,24 @@
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
       const block = entry.target;
-      observer.unobserve(block);
-      if (reducedMotion.matches || block.matches(':focus-within')) continue;
+      if (!entry.isIntersecting) {
+        if (block.hasAttribute('data-reveal')) continue;
+        // Photo walls fill down each column, so use the actual on-screen position.
+        const rect = entry.boundingClientRect;
+        const viewport = document.documentElement.clientWidth;
+        const offset = rect.left + rect.width / 2 - viewport / 2;
+        block.dataset.reveal = Math.abs(offset) < viewport * 0.08 ? 'up' : offset < 0 ? 'left' : 'right';
+        block.dataset.revealPending = '';
+        continue;
+      }
 
-      // A multi-column photo wall fills down each column, not across each row.
-      const rect = entry.boundingClientRect;
-      const viewport = document.documentElement.clientWidth;
-      const offset = rect.left + rect.width / 2 - viewport / 2;
-      const direction = Math.abs(offset) < viewport * 0.08 ? 'up' : offset < 0 ? 'left' : 'right';
-      block.dataset.reveal = direction;
+      observer.unobserve(block);
+      // Leave initially visible content alone; only staged blocks need to animate.
+      if (reducedMotion.matches || block.matches(':focus-within')) delete block.dataset.reveal;
+      delete block.dataset.revealPending;
     }
-  });
+  }, { rootMargin: '0px 0px -32px 0px' });
 
   const clearReveal = event => {
     if (event.animationName === 'scroll-arrive') delete event.target.dataset.reveal;
