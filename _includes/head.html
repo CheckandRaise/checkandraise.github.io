@@ -6,6 +6,7 @@
   {%- seo -%}
 
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
+  <script defer src="{{ '/assets/scroll-reveal.js' | relative_url }}"></script>
   {%- if page.alternate_url -%}
     {%- if page.lang == "zh-CN" -%}
   <link rel="alternate" hreflang="zh-CN" href="{{ page.url | absolute_url }}">

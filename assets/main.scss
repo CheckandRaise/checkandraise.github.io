@@ -408,7 +408,6 @@ html[lang="zh-CN"] .hero-email::before {
   position: relative;
   overflow: hidden;
   padding: clamp(25px, 4vw, 38px);
-  animation: rise-in 600ms 100ms ease-out both;
 }
 
 .home-panel::before {
@@ -501,7 +500,6 @@ html[lang="zh-CN"] .hero-email::before {
   background:
     radial-gradient(circle at 93% 14%, transparent 0, transparent 34px, rgba(13, 102, 93, 0.055) 35px, rgba(13, 102, 93, 0.055) 36px, transparent 37px, transparent 60px, rgba(182, 100, 60, 0.045) 61px, rgba(182, 100, 60, 0.045) 62px, transparent 63px),
     linear-gradient(145deg, var(--papyrus), var(--sage-paper));
-  animation: rise-in 600ms 180ms ease-out both;
 }
 
 .featured-math {
@@ -832,6 +830,36 @@ html[lang="zh-CN"] .hero-email::before {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Keep panels readable until they enter the viewport. Using the individual
+   translate property lets the existing hover transforms work during entry. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --enter-x: 0px;
+    --enter-y: 20px;
+    --enter-delay: 0ms;
+    --enter-distance: clamp(20px, calc((100vw - 1080px) / 2), 56px);
+    animation: scroll-arrive 850ms cubic-bezier(.2, .7, .2, 1) var(--enter-delay) backwards;
+  }
+
+  [data-reveal="left"] { --enter-x: calc(-1 * var(--enter-distance)); }
+  [data-reveal="right"] { --enter-x: var(--enter-distance); --enter-delay: 65ms; }
+  [data-reveal]:focus-within { animation: none; }
+
+  @keyframes scroll-arrive {
+    from { opacity: .15; translate: var(--enter-x) var(--enter-y); }
+    to   { opacity: 1;   translate: 0 0; }
+  }
+}
+
+@media screen and (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    --enter-distance: 0px;
+    --enter-y: 12px;
+    --enter-delay: 0ms;
+    animation-duration: 520ms;
   }
 }
 
