@@ -130,6 +130,35 @@ strong {
   text-decoration: none;
 }
 
+@media screen and (min-width: 601px) and (max-width: 880px) {
+  html[lang="en"] .site-nav .trigger {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 54px;
+  }
+
+  html[lang="en"] .site-nav .page-link {
+    margin: 0;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+}
+
+@media screen and (min-width: 601px) and (max-width: 760px) {
+  html[lang="en"] .site-nav {
+    float: none;
+    clear: both;
+  }
+
+  html[lang="en"] .site-nav .trigger {
+    min-height: 30px;
+    padding-bottom: 12px;
+  }
+}
+
 .sr-only {
   position: absolute;
   overflow: hidden;
@@ -558,6 +587,59 @@ html[lang="zh-CN"] .hero-email::before {
   font-size: 19px;
   color: rgba(182, 100, 60, 0.1);
   transform: rotate(-3deg);
+}
+
+/* Teaching and mentoring */
+.teaching-course,
+.teaching-details {
+  display: grid;
+  gap: 24px;
+}
+
+.teaching-course {
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  background: linear-gradient(115deg, var(--papyrus-light), var(--papyrus));
+}
+
+.teaching-course img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.12) brightness(1.07);
+}
+
+.teaching-course h2,
+.teaching-details h2 {
+  line-height: 1.28;
+  text-wrap: balance;
+}
+
+.teaching-course h2 span {
+  display: inline-block;
+}
+
+.teaching-course .button {
+  text-align: center;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.teaching-details {
+  margin-top: 24px;
+  grid-template-columns: 1fr 1fr;
+}
+
+@media screen and (max-width: 800px) {
+  .teaching-course,
+  .teaching-details {
+    grid-template-columns: 1fr;
+  }
+
+  .teaching-course img {
+    max-height: 136px;
+    object-fit: cover;
+  }
 }
 
 /* Research and CV page formula watermarks */

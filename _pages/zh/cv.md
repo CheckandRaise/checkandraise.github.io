@@ -86,10 +86,13 @@ The Chinese University of Hong Kong, 2020–2025
 
 ## 教学经历
 
-**Operations Management (Undergraduate)**  
-Review Instructor, CUHK  
+**[{{ site.data.teaching.scm.zh-CN.title }}]({{ site.data.teaching.scm.url }})**<br>
+深圳大学 · 主讲教师 · {{ site.data.teaching.scm.zh-CN.term }}
 
-**Decision Models and Applications (Master’s)**  
-Tutorial Instructor, CUHK  
+{% for item in site.data.teaching.cuhk %}
+**{{ item.title }}（{{ item.level_zh }}）**<br>
+香港中文大学 · {{ item.role_zh }} · {{ item.year }}
+
+{% endfor %}
 
 </div>

@@ -1,0 +1,45 @@
+{% assign scm = site.data.teaching.scm %}
+{% assign course = scm[page.lang] %}
+<section class="home-panel teaching-course">
+  <div>
+    {% if page.lang == 'zh-CN' %}
+      <p class="section-label">深圳大学经济学院 · {{ course.term }}</p>
+      <h2><span>{{ course.title | split: '：' | join: '：</span><span>' }}</span></h2>
+      <p>通过企业案例和课堂模拟，学生探索需求信息如何影响订货决策，以及供应链各环节如何协调库存。</p>
+      <a class="button" href="{{ scm.url }}">进入课程网站</a>
+    {% else %}
+      <p class="section-label">Shenzhen University · {{ course.term }}</p>
+      <h2>{{ course.title }}</h2>
+      <p>Through case studies and simulations, students explore how demand information shapes ordering decisions and how firms coordinate inventory across a supply chain.</p>
+      <a class="button" href="{{ scm.url }}" hreflang="zh-CN">Course website (Chinese)</a>
+    {% endif %}
+  </div>
+  <img src="{{ '/assets/research/serial-sketch.webp' | relative_url }}" alt="" width="1200" height="658">
+</section>
+
+<div class="teaching-details">
+  <section class="home-panel">
+    {% if page.lang == 'zh-CN' %}
+      <p class="section-label">香港中文大学</p>
+      <h2>过往教学</h2>
+    {% else %}
+      <p class="section-label">The Chinese University of Hong Kong</p>
+      <h2>Previous Teaching</h2>
+    {% endif %}
+    {% for item in site.data.teaching.cuhk %}
+      <p><strong>{{ item.code }} · {{ item.title }}</strong><br>
+      {% if page.lang == 'zh-CN' %}{{ item.level_zh }}课程 · {{ item.role_zh }}{% else %}{{ item.level }} · {{ item.role }}{% endif %} · {{ item.year }}</p>
+    {% endfor %}
+  </section>
+  <section class="home-panel areas-panel" id="mentoring">
+    {% if page.lang == 'zh-CN' %}
+      <p class="section-label">学生指导</p>
+      <h2>指导学生团队获奖</h2>
+      <p>我指导学生团队参加供应链管理相关竞赛，帮助他们从企业案例中提炼决策问题，用数据比较不同方案，并说明在什么条件下应当调整建议。</p>
+    {% else %}
+      <p class="section-label">Mentoring</p>
+      <h2>Student Team Awards</h2>
+      <p>I mentor student teams in supply chain competitions. We identify the decision a company faces, compare alternatives using data, and explain when our recommendation would change.</p>
+    {% endif %}
+  </section>
+</div>

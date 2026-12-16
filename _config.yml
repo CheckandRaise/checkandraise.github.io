@@ -14,6 +14,7 @@ include:
 header_pages:
   - index.md
   - _pages/research.md
+  - _pages/teaching.md
   - _pages/cv.md
   - _pages/photography.md
   - _pages/miscellaneous.md

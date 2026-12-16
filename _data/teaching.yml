@@ -1,0 +1,24 @@
+scm:
+  url: https://checkandraise.github.io/scm-course-2026/
+  en:
+    title: "Supply Chain Management: Practice and Case Studies"
+    term: Fall 2026
+  zh-CN:
+    title: 供应链管理：实践与案例研究
+    term: 2026 年秋季学期
+
+cuhk:
+  - title: Decision Models and Applications
+    code: DOTE 6620
+    year: 2024–25
+    role: Tutorial Instructor
+    level: Master’s
+    role_zh: 习题课教师
+    level_zh: 硕士
+  - title: Operations Management
+    code: DSME 2030
+    year: 2023–24
+    role: Review Instructor
+    level: Undergraduate
+    role_zh: 复习课教师
+    level_zh: 本科

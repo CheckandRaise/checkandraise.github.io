@@ -23,6 +23,7 @@
         {% if page.lang == "zh-CN" %}
           <a class="page-link{% if page.url == '/zh/' %} page-link-current{% endif %}" href="{{ '/zh/' | relative_url }}">首页</a>
           <a class="page-link{% if page.url == '/zh/research/' %} page-link-current{% endif %}" href="{{ '/zh/research/' | relative_url }}">研究</a>
+          <a class="page-link{% if page.url == '/zh/teaching/' %} page-link-current{% endif %}" href="{{ '/zh/teaching/' | relative_url }}">教学与指导</a>
           <a class="page-link{% if page.url == '/zh/cv/' %} page-link-current{% endif %}" href="{{ '/zh/cv/' | relative_url }}">简历</a>
           <a class="page-link{% if page.url == '/zh/photography/' %} page-link-current{% endif %}" href="{{ '/zh/photography/' | relative_url }}">摄影</a>
           <a class="page-link{% if page.url == '/zh/miscellaneous/' %} page-link-current{% endif %}" href="{{ '/zh/miscellaneous/' | relative_url }}">生活</a>
@@ -30,6 +31,7 @@
         {% else %}
           <a class="page-link{% if page.url == '/' %} page-link-current{% endif %}" href="{{ '/' | relative_url }}">Home</a>
           <a class="page-link{% if page.url == '/research/' %} page-link-current{% endif %}" href="{{ '/research/' | relative_url }}">Research</a>
+          <a class="page-link{% if page.url == '/teaching/' %} page-link-current{% endif %}" href="{{ '/teaching/' | relative_url }}">Teaching &amp; Mentoring</a>
           <a class="page-link{% if page.url == '/cv/' %} page-link-current{% endif %}" href="{{ '/cv/' | relative_url }}">CV</a>
           <a class="page-link{% if page.url == '/photography/' %} page-link-current{% endif %}" href="{{ '/photography/' | relative_url }}">Photography</a>
           <a class="page-link{% if page.url == '/miscellaneous/' %} page-link-current{% endif %}" href="{{ '/miscellaneous/' | relative_url }}">Miscellaneous</a>

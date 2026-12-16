@@ -86,10 +86,13 @@ Ad hoc Reviewer for:
 
 ## Teaching
 
-**Operations Management (Undergraduate)**  
-Review Instructor, CUHK  
+**[{{ site.data.teaching.scm.en.title }}]({{ site.data.teaching.scm.url }})**<br>
+Instructor, Shenzhen University · {{ site.data.teaching.scm.en.term }}
 
-**Decision Models and Applications (Master’s)**  
-Tutorial Instructor, CUHK  
+{% for item in site.data.teaching.cuhk %}
+**{{ item.title }} ({{ item.level }})**<br>
+{{ item.role }}, CUHK · {{ item.year }}
+
+{% endfor %}
 
 </div>
