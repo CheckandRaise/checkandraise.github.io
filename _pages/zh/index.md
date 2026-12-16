@@ -11,9 +11,9 @@ alternate_url: /
 
   <div class="portrait-frame">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/huanyu_guanyu_tennis_v3_still.webp" type="image/webp">
-      <source srcset="/assets/huanyu_guanyu_tennis_v4_animated.webp" type="image/webp">
-      <img src="/assets/huanyu_guanyu_tennis_v4_animated.gif" class="profile-photo" alt="印环宇化身关羽完成双手反拍、越肩收拍与回位，青龙全程盘绕并在击球后前冲咆哮的动态肖像" width="336" height="504" fetchpriority="high" decoding="async">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/huanyu_guanyu_tennis_v5_still.webp" type="image/webp">
+      <source srcset="/assets/huanyu_guanyu_tennis_v5_animated.webp" type="image/webp">
+      <img src="/assets/huanyu_guanyu_tennis_v5_animated.gif" class="profile-photo" alt="印环宇化身关羽，在远端底线附近用双手反拍将球击过球网，青龙在空中盘旋" width="384" height="576" fetchpriority="high" decoding="async">
     </picture>
   </div>
 

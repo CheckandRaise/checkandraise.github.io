@@ -10,9 +10,9 @@ alternate_url: /zh/
 
   <div class="portrait-frame">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/huanyu_guanyu_tennis_v3_still.webp" type="image/webp">
-      <source srcset="/assets/huanyu_guanyu_tennis_v4_animated.webp" type="image/webp">
-      <img src="/assets/huanyu_guanyu_tennis_v4_animated.gif" class="profile-photo" alt="Animated portrait of Huanyu Yin as Guan Yu completing a two-handed tennis backhand and over-the-shoulder follow-through, with a coiling dragon surging forward to roar" width="336" height="504" fetchpriority="high" decoding="async">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/huanyu_guanyu_tennis_v5_still.webp" type="image/webp">
+      <source srcset="/assets/huanyu_guanyu_tennis_v5_animated.webp" type="image/webp">
+      <img src="/assets/huanyu_guanyu_tennis_v5_animated.gif" class="profile-photo" alt="Huanyu Yin dressed as Guan Yu on the far side of a tennis court, returning a two-handed backhand over the net beneath a coiling dragon" width="384" height="576" fetchpriority="high" decoding="async">
     </picture>
   </div>
 
