@@ -214,6 +214,7 @@ html[lang="zh-CN"] .hero-email::before {
 .portrait-frame {
   position: relative;
   z-index: 1;
+  container-type: inline-size;
   width: min(100%, 280px);
   padding: 10px;
   border: 1px solid rgba(23, 51, 47, 0.16);
@@ -226,6 +227,55 @@ html[lang="zh-CN"] .hero-email::before {
   width: 100%;
   height: auto;
   border-radius: 0;
+  aspect-ratio: 2 / 3;
+}
+
+.portrait-controls:not([hidden]) {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  display: flex;
+  align-items: center;
+  background: rgba(9, 37, 33, .87);
+  color: #fff6d6;
+  border: 1px solid rgba(255, 239, 192, .4);
+  border-radius: 20px;
+}
+
+.portrait-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  height: 34px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: inherit;
+  font: 600 12px/1 "Avenir Next", "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+
+.portrait-controls button:hover,
+.portrait-controls button:focus-visible {
+  background: rgba(255, 247, 215, .18);
+}
+
+.portrait-controls.is-playing .when-paused,
+.portrait-controls:not(.is-playing) .when-playing,
+.portrait-controls.is-audible .when-muted,
+.portrait-controls:not(.is-audible) .when-audible {
+  display: none;
+}
+
+/* Keep the near-court bounce visible on narrow portraits. */
+@container (max-width: 185px) {
+  .portrait-controls:not([hidden]) {
+    position: static;
+    width: fit-content;
+    margin: 8px auto 0;
+  }
 }
 
 .hero-content {

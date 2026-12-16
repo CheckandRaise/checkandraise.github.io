@@ -1,0 +1,37 @@
+{% if page.lang == 'zh-CN' %}
+  {% assign portrait_label = '印环宇化身关羽，双手反拍回球。青龙迎面扑来，张口咆哮，画面碎成玻璃片。' %}
+  {% assign roar_label = '听龙吼' %}
+  {% assign mute_label = '静音' %}
+  {% assign play_label = '播放动画' %}
+  {% assign pause_label = '暂停动画' %}
+{% else %}
+  {% assign portrait_label = 'Huanyu Yin as Guan Yu hits a two-handed backhand. A dragon rushes forward and roars as the glass shatters.' %}
+  {% assign roar_label = 'Hear roar' %}
+  {% assign mute_label = 'Mute' %}
+  {% assign play_label = 'Play animation' %}
+  {% assign pause_label = 'Pause animation' %}
+{% endif %}
+<div class="portrait-frame">
+  <video class="profile-photo" width="576" height="864" muted playsinline loop controls preload="none"
+    poster="{{ '/assets/huanyu_guanyu_tennis_v6_still.webp' | relative_url }}"
+    src="{{ '/assets/huanyu_guanyu_tennis_v6.mp4' | relative_url }}" aria-label="{{ portrait_label }}">
+    <a href="{{ '/assets/huanyu_guanyu_tennis_v6_animated.gif' | relative_url }}">{{ portrait_label }}</a>
+  </video>
+  <div class="portrait-controls" hidden>
+    <button type="button" class="portrait-play" aria-label="{{ play_label }}" data-play="{{ play_label }}" data-pause="{{ pause_label }}">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="when-paused" d="M4 2 14 8 4 14Z"/>
+        <path class="when-playing" d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/>
+      </svg>
+    </button>
+    <button type="button" class="portrait-sound" data-roar="{{ roar_label }}" data-mute="{{ mute_label }}">
+      <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M2 7h3l5-4v14l-5-4H2Z" fill="currentColor" stroke="none"/>
+        <path class="when-muted" d="m13 8 4 4m0-4-4 4"/>
+        <path class="when-audible" d="M13 7q3 3 0 6m2.5-9q6 6 0 12"/>
+      </svg>
+      <span>{{ roar_label }}</span>
+    </button>
+  </div>
+</div>
+<script defer src="{{ '/assets/tennis-portrait.js' | relative_url }}"></script>
